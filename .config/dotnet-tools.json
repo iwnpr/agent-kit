@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "creditinfo.agentkit": {
+      "version": "0.3.1",
+      "commands": [
+        "agent-kit"
+      ],
+      "rollForward": false
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Профиль service: сервис на шаблоне creditinfo-template. База без изменений.
+description: Сервис на шаблоне компании (Clean Architecture, CreditInfo.*). Набор без изменений.
+exclude: []

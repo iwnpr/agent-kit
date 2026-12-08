@@ -1,0 +1,123 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CreditInfo.AgentKit/CreditInfo.AgentKit.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CreditInfo.AgentKit.Tests/CreditInfo.AgentKit.Tests.csproj" />
+    <Project Path="tests/CreditInfo.AgentKit.ContentTests/CreditInfo.AgentKit.ContentTests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/">
+    <File Path=".agents/README.md" />
+    <File Path=".agents/config.yaml" />
+    <File Path=".agents/forbidden-files" />
+    <File Path=".agents/forbidden-files.local" />
+    <File Path=".agents/kit.lock" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/articles/clean-architecture/">
+    <File Path=".agents/articles/clean-architecture/data-structure.md" />
+    <File Path=".agents/articles/clean-architecture/handlers.md" />
+    <File Path=".agents/articles/clean-architecture/layers.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/articles/code-conventions/">
+    <File Path=".agents/articles/code-conventions/async.md" />
+    <File Path=".agents/articles/code-conventions/code-shape.md" />
+    <File Path=".agents/articles/code-conventions/comments.md" />
+    <File Path=".agents/articles/code-conventions/constants.md" />
+    <File Path=".agents/articles/code-conventions/csharp-practices.md" />
+    <File Path=".agents/articles/code-conventions/naming.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/articles/code-review/">
+    <File Path=".agents/articles/code-review/merge-request.md" />
+    <File Path=".agents/articles/code-review/review-feedback.md" />
+    <File Path=".agents/articles/code-review/reviewing.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/articles/data-access/">
+    <File Path=".agents/articles/data-access/code-first.md" />
+    <File Path=".agents/articles/data-access/db-first.md" />
+    <File Path=".agents/articles/data-access/migrations.md" />
+    <File Path=".agents/articles/data-access/profiles.md" />
+    <File Path=".agents/articles/data-access/transactions.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/articles/error-handling/">
+    <File Path=".agents/articles/error-handling/background-hosts.md" />
+    <File Path=".agents/articles/error-handling/catching.md" />
+    <File Path=".agents/articles/error-handling/exceptions.md" />
+    <File Path=".agents/articles/error-handling/http-responses.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/articles/git-flow/">
+    <File Path=".agents/articles/git-flow/branches.md" />
+    <File Path=".agents/articles/git-flow/commits.md" />
+    <File Path=".agents/articles/git-flow/merging.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/articles/glossary/">
+    <File Path=".agents/articles/glossary/glossary.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/rules/">
+    <File Path=".agents/rules/boundaries.md" />
+    <File Path=".agents/rules/git.md" />
+    <File Path=".agents/rules/process.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/acceptance-tests/">
+    <File Path=".agents/skills/acceptance-tests/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/address-review/">
+    <File Path=".agents/skills/address-review/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/close-task/">
+    <File Path=".agents/skills/close-task/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/implement-spec/">
+    <File Path=".agents/skills/implement-spec/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/repo-intro/">
+    <File Path=".agents/skills/repo-intro/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/review-task/">
+    <File Path=".agents/skills/review-task/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/task-without-spec/">
+    <File Path=".agents/skills/task-without-spec/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/write-adr/">
+    <File Path=".agents/skills/write-adr/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/write-readme/">
+    <File Path=".agents/skills/write-readme/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/skills/write-spec/">
+    <File Path=".agents/skills/write-spec/SKILL.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.agents/templates/">
+    <File Path=".agents/templates/decision.md" />
+    <File Path=".agents/templates/progress.md" />
+    <File Path=".agents/templates/readme.md" />
+    <File Path=".agents/templates/report.md" />
+    <File Path=".agents/templates/review.md" />
+    <File Path=".agents/templates/spec.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.config/">
+    <File Path=".config/dotnet-tools.json" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="AGENTS.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.gitlab/merge_request_templates/">
+    <File Path=".gitlab/merge_request_templates/Default.md" />
+  </Folder>
+  <Folder Name="/Solution Items/docs/decisions/">
+    <File Path="docs/decisions/.gitkeep" />
+  </Folder>
+  <Folder Name="/Solution Items/docs/">
+    <File Path="docs/pitfalls.md" />
+  </Folder>
+  <Folder Name="/Solution Items/docs/progress/">
+    <File Path="docs/progress/.gitkeep" />
+  </Folder>
+  <Folder Name="/Solution Items/docs/reviews/">
+    <File Path="docs/reviews/.gitkeep" />
+  </Folder>
+  <Folder Name="/Solution Items/docs/specs/">
+    <File Path="docs/specs/.gitkeep" />
+  </Folder>
+</Solution>

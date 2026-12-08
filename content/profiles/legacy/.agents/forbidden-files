@@ -1,0 +1,67 @@
+# Файлы, которые агенту запрещено читать. Профиль legacy, управляется agent-kit.
+# Заменяет общий список: содержит его целиком плюс конфиги легаси-сервисов, где строки подключения
+# лежат в открытом виде. Общая часть совпадает с content/base/.agents/forbidden-files,
+# это проверяют тесты содержимого. Дополнения проекта - в forbidden-files.local.
+#
+# Формат: маски как в .gitignore, пути от корня репозитория, ~/ - домашняя папка.
+# Строка ! + голое имя файла снимает запрет только в этом файле; другие формы ! запрещены.
+# В forbidden-files.local строки с ! не действуют.
+
+# Переменные окружения с секретами
+.env
+.env.*
+*.env
+.envrc
+!.env.example
+!*.env.example
+
+# Ключи и контейнеры с закрытым ключом
+*.pfx
+*.p12
+*.key
+*.pem
+*.snk
+*.jks
+*.keystore
+# контейнеры КриптоПро: папки вида xxxxxxxx.000
+*.000/
+
+# Учётные данные публикации
+*.pubxml.user
+*.publishsettings
+
+# Дампы и резервные копии баз
+*.bak
+*.dump
+*.backup
+*.sql.gz
+
+# Учётные данные вне репозитория
+~/.ssh/
+~/.nuget/NuGet/NuGet.Config
+~/.microsoft/usersecrets/
+~/AppData/Roaming/NuGet/NuGet.Config
+~/AppData/Roaming/Microsoft/UserSecrets/
+~/.pgpass
+~/.git-credentials
+~/.docker/config.json
+~/.kube/
+~/.aws/
+~/.mc/
+
+# --- Только для legacy ---
+
+# Настройки стендов и прода со строками подключения
+appsettings.Production.json
+appsettings.PrepProduction.json
+appsettings.Preprod.json
+appsettings.Staging.json
+appsettings.Test.json
+
+# Конфиги ASP.NET и IIS: строки подключения и учётные данные в открытом виде
+web.config
+Web.config
+Web.*.config
+app.config
+App.config
+connectionStrings.config

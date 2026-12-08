@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Целевая платформа net6.0 и RollForward=Major позволяют запускать инструмент на более
+         новых рантаймах без .NET 6. Установка и команды проверены на SDK 6.0.428, 7.0.410,
+         8.0.424 и 10.0.400; на SDK 6 аргументы dotnet tool run передаются после двух дефисов.
+         net6.0 вышел из поддержки, предупреждение об этом отключено намеренно. -->
+    <TargetFramework>net6.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <AssemblyName>agent-kit</AssemblyName>
+    <RootNamespace>CreditInfo.AgentKit</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>agent-kit</ToolCommandName>
+    <PackageId>CreditInfo.AgentKit</PackageId>
+    <Version>0.5.4</Version>
+    <Description>Набор правил, навыков и шаблонов для агентной разработки по правилам БКИ</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+    <EmbeddedResource Include="..\..\content\**\*" Exclude="**\.DS_Store"
+                      LogicalName="content/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CreditInfo.AgentKit.Tests" />
+    <InternalsVisibleTo Include="CreditInfo.AgentKit.ContentTests" />
+  </ItemGroup>
+</Project>

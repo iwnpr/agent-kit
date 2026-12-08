@@ -1,0 +1,48 @@
+# Файлы, которые агенту запрещено читать. Общий список компании, управляется agent-kit.
+# Дополнения проекта - в forbidden-files.local. Правила - .agents/rules/boundaries.md.
+#
+# Формат: маски как в .gitignore, пути от корня репозитория, ~/ - домашняя папка.
+# Строка ! + голое имя файла снимает запрет только в этом файле; другие формы ! запрещены.
+# В forbidden-files.local строки с ! не действуют.
+
+# Переменные окружения с секретами
+.env
+.env.*
+*.env
+.envrc
+!.env.example
+!*.env.example
+
+# Ключи и контейнеры с закрытым ключом
+*.pfx
+*.p12
+*.key
+*.pem
+*.snk
+*.jks
+*.keystore
+# контейнеры КриптоПро: папки вида xxxxxxxx.000
+*.000/
+
+# Учётные данные публикации
+*.pubxml.user
+*.publishsettings
+
+# Дампы и резервные копии баз
+*.bak
+*.dump
+*.backup
+*.sql.gz
+
+# Учётные данные вне репозитория
+~/.ssh/
+~/.nuget/NuGet/NuGet.Config
+~/.microsoft/usersecrets/
+~/AppData/Roaming/NuGet/NuGet.Config
+~/AppData/Roaming/Microsoft/UserSecrets/
+~/.pgpass
+~/.git-credentials
+~/.docker/config.json
+~/.kube/
+~/.aws/
+~/.mc/

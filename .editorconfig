@@ -1,0 +1,276 @@
+# .editorconfig — собран на основе раздела 8.1 docs/соглашения-по-коду.md
+# (внутренний стандарт компании). Единственный источник правды для стиля кода.
+#
+# Правила с суффиксом :warning при EnforceCodeStyleInBuild=true и
+# TreatWarningsAsErrors=true роняют сборку. Суффикс :suggestion — только подсветка в IDE.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.cs]
+indent_size = 4
+
+# Roslyn не проверяет длину строки — это правило работает только в Rider/VS
+# и при `dotnet format`. Соблюдение контролируется на code review (п. 3.3).
+max_line_length = 120
+
+# =============================================================================
+# Директивы using (п. 4.2)
+# =============================================================================
+
+# dotnet_separate_import_directive_groups выключен сознательно: dotnet format
+# группирует usings по каждому отдельному корневому namespace (System, Microsoft,
+# Asp, Serilog...), а не в три группы «System / сторонние / проектные», как в примере
+# статьи — при включённой опции получается пустая строка почти после каждой директивы.
+# Требование п. 4.2 обеспечиваем сортировкой (System первым) и code review.
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+csharp_using_directive_placement = outside_namespace:warning
+
+# =============================================================================
+# Пространства имён
+# =============================================================================
+
+csharp_style_namespace_declarations = file_scoped:warning
+
+# IDE0130 — namespace обязан совпадать с физическим путём (п. 12 статьи по
+# чистой архитектуре: «Namespace = физический путь», правило без исключений).
+dotnet_style_namespace_match_folder = true:warning
+
+# =============================================================================
+# Квалификация членов
+# =============================================================================
+
+# Приватные поля уже отмечены префиксом `_`, поэтому `this.` для их отличия
+# от локальных переменных не требуется (п. 2.2 «Приватные поля»).
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_event = false:warning
+
+# =============================================================================
+# var vs явный тип (п. 6.1)
+# =============================================================================
+
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+
+# =============================================================================
+# Expression-bodied members
+# =============================================================================
+
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+csharp_style_expression_bodied_properties = when_on_single_line:suggestion
+csharp_style_expression_bodied_accessors = when_on_single_line:suggestion
+# В статье конструкторы в виде выражения используются (см. CreditReportRepository),
+# поэтому when_on_single_line, а не false.
+csharp_style_expression_bodied_constructors = when_on_single_line:suggestion
+
+# =============================================================================
+# Фигурные скобки: стиль Allman (п. 3.1)
+# =============================================================================
+
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_between_query_expression_clauses = true
+
+# Скобки обязательны, кроме однострочных guard clause (п. 3.6).
+# Поэтому when_multiline, а не true: `if (x is null) return;` остаётся легальным.
+csharp_prefer_braces = when_multiline:warning
+
+# =============================================================================
+# Отступы
+# =============================================================================
+
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_indent_labels = one_less_than_current
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+
+# =============================================================================
+# Пробелы (п. 3.5)
+# =============================================================================
+
+csharp_space_after_cast = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_after_comma = true
+csharp_space_before_comma = false
+csharp_space_after_dot = false
+csharp_space_before_dot = false
+csharp_space_after_semicolon_in_for_statement = true
+csharp_space_before_semicolon_in_for_statement = false
+csharp_space_between_parentheses = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_declaration_name_and_open_parenthesis = false
+csharp_space_before_open_square_brackets = false
+csharp_space_between_square_brackets = false
+
+# =============================================================================
+# Null-безопасность (п. 6.3)
+# =============================================================================
+
+# Внимание: coalesce/null-propagation — это dotnet_style_*, а не csharp_style_*.
+dotnet_style_coalesce_expression = true:suggestion
+dotnet_style_null_propagation = true:suggestion
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:suggestion
+csharp_style_conditional_delegate_call = true:suggestion
+csharp_style_throw_expression = true:suggestion
+
+# =============================================================================
+# Pattern matching (п. 6.4)
+# =============================================================================
+
+csharp_style_pattern_matching_over_is_with_cast_check = true:warning
+csharp_style_pattern_matching_over_as_with_null_check = true:warning
+csharp_style_prefer_switch_expression = true:suggestion
+csharp_style_prefer_pattern_matching = true:suggestion
+csharp_style_prefer_not_pattern = true:suggestion
+
+# =============================================================================
+# Модификаторы и прочее
+# =============================================================================
+
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+dotnet_style_readonly_field = true:warning
+dotnet_style_object_initializer = true:suggestion
+dotnet_style_collection_initializer = true:suggestion
+dotnet_style_prefer_conditional_expression_over_assignment = true:suggestion
+dotnet_style_prefer_conditional_expression_over_return = true:suggestion
+csharp_prefer_static_local_function = true:suggestion
+csharp_prefer_simple_using_statement = true:suggestion
+csharp_style_prefer_index_operator = true:suggestion
+csharp_style_prefer_range_operator = true:suggestion
+
+# =============================================================================
+# Стиль именования (п. 2.1)
+#
+# ВАЖНО: правила применяются в порядке объявления, срабатывает первое совпавшее.
+# Поэтому частные случаи (const, static readonly) обязаны идти ДО общего правила
+# для приватных полей — иначе они до него не доберутся.
+# =============================================================================
+
+# --- Интерфейсы: префикс I ---
+dotnet_naming_rule.interfaces_should_be_prefixed_with_i.symbols = interface_symbol
+dotnet_naming_rule.interfaces_should_be_prefixed_with_i.style = i_prefix_pascal_case
+dotnet_naming_rule.interfaces_should_be_prefixed_with_i.severity = warning
+
+dotnet_naming_symbols.interface_symbol.applicable_kinds = interface
+dotnet_naming_style.i_prefix_pascal_case.required_prefix = I
+dotnet_naming_style.i_prefix_pascal_case.capitalization = pascal_case
+
+# --- Параметры типа: префикс T ---
+dotnet_naming_rule.type_parameters_should_be_prefixed_with_t.symbols = type_parameter_symbol
+dotnet_naming_rule.type_parameters_should_be_prefixed_with_t.style = t_prefix_pascal_case
+dotnet_naming_rule.type_parameters_should_be_prefixed_with_t.severity = warning
+
+dotnet_naming_symbols.type_parameter_symbol.applicable_kinds = type_parameter
+dotnet_naming_style.t_prefix_pascal_case.required_prefix = T
+dotnet_naming_style.t_prefix_pascal_case.capitalization = pascal_case
+
+# --- Типы: PascalCase ---
+dotnet_naming_rule.types_should_be_pascal_case.symbols = type_symbol
+dotnet_naming_rule.types_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.types_should_be_pascal_case.severity = warning
+
+dotnet_naming_symbols.type_symbol.applicable_kinds = class, struct, enum, delegate
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+# --- Члены (методы, свойства, события): PascalCase ---
+dotnet_naming_rule.members_should_be_pascal_case.symbols = member_symbol
+dotnet_naming_rule.members_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.members_should_be_pascal_case.severity = warning
+
+dotnet_naming_symbols.member_symbol.applicable_kinds = method, property, event
+
+# --- Константы: PascalCase, независимо от модификатора доступа ---
+# Обязано идти до правила приватных полей: `private const int MaxPaymentRetries = 3`
+# (пример из п. 5.4 статьи) иначе потребовал бы префикс `_`.
+dotnet_naming_rule.constants_should_be_pascal_case.symbols = constant_symbol
+dotnet_naming_rule.constants_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.constants_should_be_pascal_case.severity = warning
+
+dotnet_naming_symbols.constant_symbol.applicable_kinds = field
+dotnet_naming_symbols.constant_symbol.required_modifiers = const
+
+# --- Приватные static readonly поля: PascalCase, как константы ---
+dotnet_naming_rule.static_readonly_fields_should_be_pascal_case.symbols = static_readonly_field_symbol
+dotnet_naming_rule.static_readonly_fields_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_rule.static_readonly_fields_should_be_pascal_case.severity = warning
+
+dotnet_naming_symbols.static_readonly_field_symbol.applicable_kinds = field
+dotnet_naming_symbols.static_readonly_field_symbol.applicable_accessibilities = private, protected, private_protected
+dotnet_naming_symbols.static_readonly_field_symbol.required_modifiers = static, readonly
+
+# --- Приватные и защищённые поля: _camelCase (п. 2.2) ---
+dotnet_naming_rule.private_fields_should_be_camel_case.symbols = private_fields
+dotnet_naming_rule.private_fields_should_be_camel_case.style = camel_case_underscore
+dotnet_naming_rule.private_fields_should_be_camel_case.severity = warning
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private, protected, private_protected
+
+dotnet_naming_style.camel_case_underscore.required_prefix = _
+dotnet_naming_style.camel_case_underscore.capitalization = camel_case
+
+# --- Параметры и локальные переменные: camelCase ---
+# Severity = suggestion, а не warning: Roslyn не отличает обычный параметр от
+# позиционного параметра record, который по конвенции PascalCase
+# (`public sealed record UserDto(string FullName, ...)`, п. 7 статьи).
+# При warning + TreatWarningsAsErrors каждый record в Contracts ронял бы сборку.
+dotnet_naming_rule.parameters_should_be_camel_case.symbols = parameter_symbol
+dotnet_naming_rule.parameters_should_be_camel_case.style = camel_case_style
+dotnet_naming_rule.parameters_should_be_camel_case.severity = suggestion
+
+dotnet_naming_symbols.parameter_symbol.applicable_kinds = parameter, local
+dotnet_naming_style.camel_case_style.capitalization = camel_case
+
+# =============================================================================
+# Подавление правил анализаторов
+# =============================================================================
+
+# CA1848 / CA1873 требуют LoggerMessage-делегаты вместо ILogger.LogInformation(...).
+# Это конфликтует с обязательным стилем логирования из задания (структурные message
+# templates через обычные методы ILogger). LoggerMessage — избыточная сложность для
+# типового сервиса; message templates уже закрывают ту проблему производительности,
+# на которую нацелены эти правила.
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1873.severity = none
+
+# RCS1194 (Roslynator) требует четыре стандартных конструктора исключения, включая
+# беспараметровый и сериализационный. Вся иерархия CreditInfoException сознательно
+# даёт только конструкторы с обязательным message (и часто — доменными параметрами):
+# исключение без осмысленного текста ошибки создать нельзя. Беспараметровый и
+# сериализационный конструкторы этому противоречат.
+dotnet_diagnostic.RCS1194.severity = none
+
+# CS1591 — «отсутствует XML-комментарий для открытого члена». Включается только
+# вместе с GenerateDocumentationFile. Оставляем активным ТОЛЬКО там, где сборка
+# публикуется как NuGet-пакет (ServiceTemplate.Contracts) — там документация
+# обязательна по п. 5.2. Для остальных проектов GenerateDocumentationFile=false
+# в Directory.Build.props, поэтому подавлять здесь ничего не нужно.
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+[*.{csproj,props,targets,slnx,xml,config}]
+indent_size = 2
+
+[*.md]
+# Два пробела в конце строки в Markdown — это перенос строки, их нельзя срезать.
+trim_trailing_whitespace = false

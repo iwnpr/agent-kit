@@ -1,0 +1,19 @@
+# Настройки agent-kit в этом проекте. Файл принадлежит проекту, agent-kit его не перезаписывает.
+# profile при agent-kit init подставляется из параметра команды.
+
+profile: service        # service | library | legacy
+
+paths:
+  docs: docs
+  specs: docs/specs
+  decisions: docs/decisions
+  reviews: docs/reviews
+  progress: docs/progress
+
+commands:               # единая точка проверки: работа готова, когда проходят все
+  build: dotnet build
+  test: dotnet test
+  format: dotnet format --verify-no-changes --severity warn
+
+enforcement:
+  check: warn           # off | warn | block: что делает agent-kit check при расхождениях

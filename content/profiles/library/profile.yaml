@@ -1,0 +1,17 @@
+# Профиль library: библиотека или пакет. Навыки проектирования нового сервиса не нужны.
+description: Библиотека или пакет. Без навыков и шаблонов проектирования нового сервиса.
+exclude:
+  - .agents/skills/service-orchestrator/**
+  - .agents/templates/service-progress.md
+  - .agents/skills/new-service-start/**
+  - .agents/skills/design-principles/**
+  - .agents/skills/design-mockups/**
+  - .agents/skills/design-dr/**
+  - .agents/skills/design-infrastructure/**
+  - .agents/skills/design-roadmap/**
+  - .agents/skills/review-dr/**
+  - .agents/skills/approve-dr/**
+  - .agents/templates/principles.md
+  - .agents/templates/design-review.md
+  - .agents/templates/roadmap.md
+  - .agents/templates/review-dr.md

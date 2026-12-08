@@ -1,0 +1,107 @@
+{
+  "source": "creditinfo-articles",
+  "tag": "v2026.12.03.2",
+  "commit": "b5dea95e1313c7bfde9ca56c96307da700551bca",
+  "files": [
+    {
+      "path": "content/base/.agents/articles/clean-architecture/data-structure.md",
+      "sha256": "6075a6ff22ad64b0d893742c9cab02218343c3b125a0da5d73e4e6010fb6e600"
+    },
+    {
+      "path": "content/base/.agents/articles/clean-architecture/handlers.md",
+      "sha256": "b95594f54d86b9542a3d6b3ed3e0e2341f626afdbaf8aee4a45f45cb653e1ccf"
+    },
+    {
+      "path": "content/base/.agents/articles/clean-architecture/layers.md",
+      "sha256": "4ef173c41c3a228fe579fa7ad125de8a486e57c43c84bd858240865855444c48"
+    },
+    {
+      "path": "content/base/.agents/articles/code-conventions/async.md",
+      "sha256": "214f414531292805cba88f416094bb3a01f61ceae7159634fe9f7cb887db8601"
+    },
+    {
+      "path": "content/base/.agents/articles/code-conventions/code-shape.md",
+      "sha256": "36b52d1aa0c6b36bd82ce8f6c1232d277a38fd9939e08371fc04404d58c6894b"
+    },
+    {
+      "path": "content/base/.agents/articles/code-conventions/comments.md",
+      "sha256": "f6f325a86294a9f3056543b912bc03a31d952cdfcd2411302c33a5ec803bae8f"
+    },
+    {
+      "path": "content/base/.agents/articles/code-conventions/constants.md",
+      "sha256": "86dfe123bf43311248b1dde009ddefae4b4e750bcea932c6a0093c15221c99b1"
+    },
+    {
+      "path": "content/base/.agents/articles/code-conventions/csharp-practices.md",
+      "sha256": "c33acc1c264035549b5df4e202e7761dba3683b81973832537b8edb8557e5088"
+    },
+    {
+      "path": "content/base/.agents/articles/code-conventions/naming.md",
+      "sha256": "beafa6d0612c87e999685b602d8ac61926dbe3df8be3b8ad946404633de70033"
+    },
+    {
+      "path": "content/base/.agents/articles/code-review/merge-request.md",
+      "sha256": "4c621ab9ca54feccfe9fea318e32f697041cf12d8afb60d846b8591ac0b811f3"
+    },
+    {
+      "path": "content/base/.agents/articles/code-review/review-feedback.md",
+      "sha256": "51ff698a3eb53373cf40a04cad5e845f466a35b48cec5574716ff7d48cd64c5e"
+    },
+    {
+      "path": "content/base/.agents/articles/code-review/reviewing.md",
+      "sha256": "9bbf3a1920b826b0902012ea2de1fbb147c459ca312c305219b689a578a4784a"
+    },
+    {
+      "path": "content/base/.agents/articles/data-access/code-first.md",
+      "sha256": "3ae652043f1d95b4cdc4e13fc75fe37181d0d6e7bcb268615fdd7a3a11b03a62"
+    },
+    {
+      "path": "content/base/.agents/articles/data-access/db-first.md",
+      "sha256": "f748b5ccef519317ef94049359660ec68ee96f82f847384e9e907a93077069f8"
+    },
+    {
+      "path": "content/base/.agents/articles/data-access/migrations.md",
+      "sha256": "512028d08e5aca7d2ce30a6333df2657c1ab507b6044002288b015ee200f1b41"
+    },
+    {
+      "path": "content/base/.agents/articles/data-access/profiles.md",
+      "sha256": "ed3b09b985761c811d744bef34327fc668254549149e15ee2d307eee8ce54dff"
+    },
+    {
+      "path": "content/base/.agents/articles/data-access/transactions.md",
+      "sha256": "ecb2ed81f80021c6eaa7b6c88b64a07a4b51a424011cbb31a7b95ef521ade80a"
+    },
+    {
+      "path": "content/base/.agents/articles/error-handling/background-hosts.md",
+      "sha256": "ea66855f8678db924e48329471cf9b69976067ebe892d847f7e478c3d07928a8"
+    },
+    {
+      "path": "content/base/.agents/articles/error-handling/catching.md",
+      "sha256": "f3b7940de2136b475d63cd01c0144df3cf0cb286905df4f24d4d7cf13b82fd59"
+    },
+    {
+      "path": "content/base/.agents/articles/error-handling/exceptions.md",
+      "sha256": "d31e54689adf2bd8e3a78ad5a0d11b227ab072af32ed0102337a89538f3122b3"
+    },
+    {
+      "path": "content/base/.agents/articles/error-handling/http-responses.md",
+      "sha256": "d3d157f26248f58336ea5f8cfde18b3cddaf1d81576e85abbf2b0ee75e351949"
+    },
+    {
+      "path": "content/base/.agents/articles/git-flow/branches.md",
+      "sha256": "c97bf5a93f880791ef83ac9188625eae0e6f2f9ac637ff59548a801a3f19184d"
+    },
+    {
+      "path": "content/base/.agents/articles/git-flow/commits.md",
+      "sha256": "a482f5282fcbe1ee5478955650333644db5b94b4bcbf06b1584e0b7624b90be9"
+    },
+    {
+      "path": "content/base/.agents/articles/git-flow/merging.md",
+      "sha256": "97b6d651ec1b7b1e450e08eebbd46b8a01365fb6c946f78178669a7a8f958bc3"
+    },
+    {
+      "path": "content/base/.agents/articles/glossary/glossary.md",
+      "sha256": "2a5a5c0ff099ea509f83b3897bd24db62bd978dc67d224dc2c60606217363f5a"
+    }
+  ]
+}
